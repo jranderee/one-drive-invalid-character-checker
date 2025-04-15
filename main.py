@@ -2,6 +2,7 @@ import os
 import FreeSimpleGUI as sg
 import pandas as pd
 import openpyxl
+from functions import check_chars
 
 label1 = sg.Text("Choose folder:")
 input1 = sg.Input()
@@ -23,27 +24,7 @@ while True:
         break
     if event == "Submit":
         results = []
-        for (current_folder, folders, files) in os.walk(values["folder"]):
-            for file_name in files:
-                str_file_name = str(file_name)
-                if (str_file_name.endswith(" ") or
-                    str_file_name.startswith(" ") or
-                    '"' in str_file_name or
-                    '*' in str_file_name or
-                    ':' in str_file_name or
-                    '<' in str_file_name or
-                    '>' in str_file_name or
-                    '?' in str_file_name or
-                    '/' in str_file_name or
-                    '\\' in str_file_name or
-                    '|' in str_file_name
-                    ):
-                    results.append(str(current_folder) + "/" + str_file_name)
-
-            for folder_name in folders:
-                str_folder_name = str(folder_name)
-                if str_folder_name.endswith(" ") or str_folder_name.startswith(" "):
-                    results.append(str(current_folder) + "/" + str_folder_name)
+        check_chars(val_list=results, folder=values["folder"])
         try:
             if not results:
                 sg.popup("""
