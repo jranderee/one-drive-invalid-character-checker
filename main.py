@@ -10,26 +10,40 @@ def check_chars(folder, window):
     val_list = []
     for (current_folder, folders, files) in os.walk(folder):
         for file_name in files:
-            str_file_name = str(file_name)
-            window.write_event_value("-CURRENT_FILE-", str_file_name)
-            if (str_file_name.endswith(" ") or
-                    str_file_name.startswith(" ") or
-                    '"' in str_file_name or
-                    '*' in str_file_name or
-                    ':' in str_file_name or
-                    '<' in str_file_name or
-                    '>' in str_file_name or
-                    '?' in str_file_name or
-                    '/' in str_file_name or
-                    '\\' in str_file_name or
-                    '|' in str_file_name
-            ):
-                val_list.append(str(current_folder) + "/" + str_file_name)
+            if file_name.startswith("."):
+                continue
+            else:
+                try:
+                    str_file_name = str(file_name)
+                    window.write_event_value("-CURRENT_FILE-", str_file_name)
+                    if (str_file_name.endswith(" ") or
+                            str_file_name.startswith(" ") or
+                            '"' in str_file_name or
+                            '*' in str_file_name or
+                            ':' in str_file_name or
+                            '<' in str_file_name or
+                            '>' in str_file_name or
+                            '?' in str_file_name or
+                            '/' in str_file_name or
+                            '\\' in str_file_name or
+                            '|' in str_file_name
+                    ):
+                        val_list.append(str(current_folder) + "/" + str_file_name)
+                except Exception as e:
+                    print(f"Skipped {file_name} (error: {e})")
+                    continue
 
         for folder_name in folders:
-            str_folder_name = str(folder_name)
-            if str_folder_name.endswith(" ") or str_folder_name.startswith(" "):
-                val_list.append(str(current_folder) + "/" + str_folder_name)
+            try:
+                str_folder_name = str(folder_name)
+                if (str_folder_name.endswith(" ") or
+                    str_folder_name.startswith(" ") or
+                    any(c in str_folder_name for c in ['"', '*', ':', '<', '>', '?', '/', '\\', '|'])
+                    ):
+                    val_list.append(str(current_folder) + "/" + str_folder_name)
+            except Exception as e:
+                print(f"Skipped folder {folder_name} (error: {e})")
+                continue
 
     #send results back to main thread
     window.write_event_value("-SCAN_COMPLETE-", val_list)
