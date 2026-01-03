@@ -2,7 +2,6 @@ import os
 import threading
 import FreeSimpleGUI as sg
 import pandas as pd
-import openpyxl
 
 
 def check_chars(folder, window):
@@ -49,7 +48,7 @@ def check_chars(folder, window):
     window.write_event_value("-SCAN_COMPLETE-", val_list)
 
 
-#--- GUI set up ---
+#GUI set up
 label1 = sg.Text("Choose folder:")
 input1 = sg.Input()
 choose_button = sg.FolderBrowse("Choose", key="folder")
